@@ -1,6 +1,7 @@
 package com.example.operacionquesito.screens
 
 
+import android.media.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,11 +17,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.operacionquesito.R
+import androidx.compose.foundation.layout.safeDrawingPadding
+
 // Modelo de información de cada personaje
 data class Personaje(
     val nombre: String,
     val descripcion: String,
-    val emoji: String
+    val imagen: Int
 )
 
 @Composable
@@ -31,28 +38,27 @@ fun PersonajesScreen(
     val cafe = Color(0xFF5D4037)
 
     // Lista de personajes
+
     val personajes = listOf(
         Personaje(
             nombre = "Chetes",
             descripcion = "Nuestro pequeño y valiente ratón protagonista. " +
-                    "Su misión es recolectar todos los quesitos que pueda, " +
-                    "superar obstáculos y llegar al puesto de quesadillas " +
-                    "de la señora Lulú.",
-            emoji = "🐭"
+                    "Su misión es recolectar quesitos, superar obstáculos " +
+                    "y llegar al puesto de quesadillas de la señora Lulú.",
+            imagen = R.drawable.chetes
         ),
         Personaje(
             nombre = "Polvorón",
             descripcion = "Un gato travieso que intentará impedir que " +
                     "Chetes complete su aventura. ¡Ten cuidado cuando " +
                     "aparezca en el camino!",
-            emoji = "🐱"
+            imagen = R.drawable.polvoron
         ),
         Personaje(
             nombre = "Señora Lulú",
             descripcion = "La encargada del famoso puesto de quesadillas. " +
-                    "Es el destino final de Chetes y lo espera al " +
-                    "terminar su aventura.",
-            emoji = "👩‍🍳"
+                    "Es el destino final de Chetes.",
+            imagen = R.drawable.lulu
         )
     )
 
@@ -60,6 +66,7 @@ fun PersonajesScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(fondo)
+            .safeDrawingPadding()
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -126,16 +133,15 @@ fun TarjetaPersonaje(personaje: Personaje) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(180.dp)
-                    .background(
-                        Color(0xFFFFE0B2),
-                        RoundedCornerShape(16.dp)
-                    ),
+                    .height(280.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = personaje.emoji,
-                    fontSize = 75.sp
+
+                Image(
+                    painter = painterResource(id = personaje.imagen),
+                    contentDescription = "Imagen de ${personaje.nombre}",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
                 )
             }
 

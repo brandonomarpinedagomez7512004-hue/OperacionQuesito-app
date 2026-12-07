@@ -16,6 +16,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.operacionquesito.R
+import androidx.compose.foundation.layout.safeDrawingPadding
+
 @Composable
 fun HistoriaScreen(
     onVolverClick: () -> Unit
@@ -28,6 +34,7 @@ fun HistoriaScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(fondo)
+            .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -118,27 +125,28 @@ fun HistoriaScreen(
         // Imagen de la historia (pendiente de agregar)
         Spacer(modifier = Modifier.height(24.dp))
 
+
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp),
+            modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
-                containerColor = Color(0xFFFFE0B2)
-            )
+                containerColor = Color.White
+            ),
+            elevation = CardDefaults.cardElevation(4.dp)
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "🖼️ Ilustración de la aventura\n(Próximamente)",
-                    fontSize = 18.sp,
-                    color = cafe,
-                    textAlign = TextAlign.Center
-                )
-            }
+            Image(
+                painter = painterResource(
+                    id = R.drawable.escenario
+                ),
+                contentDescription = "Ilustración de la historia",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 350.dp)
+                    .padding(12.dp),
+                contentScale = ContentScale.Fit
+            )
         }
+
 
 
         Spacer(modifier = Modifier.height(32.dp))

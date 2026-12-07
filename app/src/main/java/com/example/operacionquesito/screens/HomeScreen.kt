@@ -13,6 +13,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.operacionquesito.R
+import androidx.compose.foundation.layout.safeDrawingPadding
 @Composable
 fun HomeScreen(
     onPersonajesClick: () -> Unit,
@@ -27,25 +32,23 @@ fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(fondo)
+            .safeDrawingPadding()
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
 
-        Text(
-            text = "🐭",
-            fontSize = 80.sp
+
+        Image(
+            painter = painterResource(id = R.drawable.logo),
+            contentDescription = "Portada de Operación Quesito",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(220.dp),
+            contentScale = ContentScale.Fit
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = "OPERACIÓN QUESITO",
-            fontSize = 30.sp,
-            fontWeight = FontWeight.Bold,
-            color = cafe,
-            textAlign = TextAlign.Center
-        )
 
         Spacer(modifier = Modifier.height(12.dp))
 
